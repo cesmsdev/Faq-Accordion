@@ -1,17 +1,19 @@
-const itemsTitle = document.querySelectorAll(".content-item_title");
-itemsTitle.forEach(item => {
-    item.addEventListener('click', action => {
-        itemsTitle.forEach(i => {
-            if (i != item) {
-                i.parentElement.removeAttribute("open");
-                i.children[1].src = "/assets/images/icon-plus.svg";
-            } else {
-                item.children[1].src = "/assets/images/icon-minus.svg";
-            }
+const items = document.querySelectorAll(".content-item");
 
-            if(i == item && i.parentElement.attributes.length == 2){
-                i.children[1].src = "/assets/images/icon-plus.svg";
-            }
-        });
+items.forEach(item => {
+    item.addEventListener("toggle", () => {
+        const icon = item.querySelector(".content-item_title img");
+
+        if (item.open) {
+            // Close all other open items
+            items.forEach(other => {
+                if (other !== item && other.open) {
+                    other.removeAttribute("open");
+                }
+            });
+            icon.src = "assets/images/icon-minus.svg";
+        } else {
+            icon.src = "assets/images/icon-plus.svg";
+        }
     });
-})
+});

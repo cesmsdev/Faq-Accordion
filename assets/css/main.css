@@ -3,6 +3,7 @@
     --color-lightpink: hsl(275, 100%, 97%);
     --color-grayishpurple: hsl(292, 16%, 49%);
     --color-darkpurple: hsl(292, 42%, 14%);
+    --color-accent: hsl(292, 91%, 54%);
 }
 
 * {
@@ -15,6 +16,15 @@
 body {
     height: 100vh;
     width: 100vw;
+}
+
+/* Remove default browser triangle marker from <details> */
+summary {
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
 }
 
 .container {
@@ -67,23 +77,27 @@ body {
     justify-content: space-between;
     font-weight: 700;
     color: var(--color-darkpurple);
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 .content .content-item .content-item_title:hover {
-    cursor: pointer;
-    color: #ad28eb;
+    color: var(--color-accent);
 }
 
 .content .content-item .content-item_description {
     color: var(--color-grayishpurple);
     font-weight: 400;
+    line-height: 1.6;
     margin-top: 1.5rem;
 }
 
 @media screen and (max-width: 500px) {
-    .container{
+    .container {
         background: url(../images/background-pattern-mobile.svg) 0 0 no-repeat local;
         background-size: contain;
+        background-color: var(--color-lightpink);
+        background-blend-mode: multiply;
     }
 
     .content {
